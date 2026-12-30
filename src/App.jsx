@@ -33,10 +33,56 @@ const courses = [
 ];
 
 const categoryItems = [
-  { title: 'Technical', description: 'Engineering and computing programmes', icon: '01', path: '/courses/technical', tone: 'peach' },
-  { title: 'Management', description: 'Business and management programmes', icon: '02', path: '/courses/management', tone: 'mint' },
-  { title: 'Regular', description: 'Regular and vocational programme information', icon: '03', path: '/courses/regular', tone: 'lavender' }
+  { title: 'Technical', description: 'Engineering and computing programmes', icon: 'engineering', path: '/courses/technical', tone: 'peach' },
+  { title: 'Management', description: 'Business and management programmes', icon: 'business', path: '/courses/management', tone: 'mint' },
+  { title: 'Regular', description: 'Regular and vocational programme information', icon: 'learning', path: '/courses/regular', tone: 'lavender' }
 ];
+
+const courseImages = {
+  electrical: '/images/electrical.jpg',
+  chemical: '/images/chemical.jpg',
+  mechanical: '/images/mechanical.jpg',
+  civil: '/images/civil.jpg',
+  computer: '/images/computing.jpg',
+  business: '/images/business.jpg',
+  hospitality: '/images/hospitality.jpg',
+  textile: '/images/textile.jpg'
+};
+
+function getCourseType(...labels) {
+  const text = labels.filter(Boolean).join(' ').toLowerCase();
+  if (/textile|fashion|fabric|dyeing|garment/.test(text)) return 'textile';
+  if (/computer|programming|software|network|database|algorithm|web application|internet|\bit\b|data structure/.test(text)) return 'computer';
+  if (/hotel|hospitality|front office|accommodation|food management|customer care|client service/.test(text)) return 'hospitality';
+  if (/chemical|chemistry|fluid flow|heat transfer/.test(text)) return 'chemical';
+  if (/civil|building construction|surveying|concrete|foundation design|transportation/.test(text)) return 'civil';
+  if (/electrical|electronics|power generation|power system|circuit|signal|switchgear/.test(text)) return 'electrical';
+  if (/mechanical|automobile|manufactur|thermodynamics|machine|engineering mechanics/.test(text)) return 'mechanical';
+  if (/business|management|marketing|finance|accounting|entrepreneur|retail|export|vendor|merchandising|economics|strategic|consumer behaviour/.test(text)) return 'business';
+  return labels.some((label) => label === 'Technical') ? 'engineering' : 'learning';
+}
+
+function CourseIcon({ type = 'learning' }) {
+  const common = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.65, strokeLinecap: 'round', strokeLinejoin: 'round' };
+  const shapes = {
+    bolt: <path d="M13 2 4.7 12.5h5.1L9 22l8.3-11h-5.1L13 2Z" />,
+    building: <><path d="M4 21V5l8-3 8 3v16" /><path d="M2 21h20M8 8h1m6 0h1M8 12h1m6 0h1M10 21v-4h4v4" /></>,
+    computer: <><rect x="3" y="3" width="18" height="13" rx="1.5" /><path d="M8 21h8m-4-5v5m-4-12 2-2m-2 2 2 2m6-4-2 2m2-2-2-2" /></>,
+    briefcase: <><rect x="3" y="7" width="18" height="14" rx="2" /><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m-13 5h18m-11 0v2h4v-2" /></>,
+    hospitality: <><path d="M3 19v-7m0 3h18v4M5 15v-3a3 3 0 0 1 6 0v3m1 0v-2a3 3 0 0 1 6 0v2M3 21v-2m18 2v-2" /></>,
+    textile: <><path d="m4 20 12-12m-9 9 3 3m7-12 3-3a2 2 0 0 0-3-3l-3 3m-1 1 4 4m-2-2-2 2" /><circle cx="17" cy="5" r=".6" fill="currentColor" /></>,
+    flask: <><path d="M9 3h6m-5 0v6l-5.5 9.1A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.9L14 9V3m-6 11h8" /></>,
+    engineering: <><circle cx="12" cy="12" r="8.2" /><circle cx="12" cy="12" r="3.2" /><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4" /></>,
+    learning: <><path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H11v17H5.5A2.5 2.5 0 0 0 3 22V5.5Zm18 0A2.5 2.5 0 0 0 18.5 3H13v17h5.5a2.5 2.5 0 0 1 2.5 2V5.5Z" /></>
+  };
+  const visualType = type === 'electrical' ? 'bolt' : type === 'mechanical' ? 'engineering' : type === 'civil' ? 'building' : type === 'computer' ? 'computer' : type === 'business' ? 'briefcase' : type === 'hospitality' ? 'hospitality' : type === 'textile' ? 'textile' : type === 'chemical' ? 'flask' : type;
+  return <svg className="course-icon-svg" viewBox="0 0 24 24" aria-hidden="true" {...common}>{shapes[visualType] || shapes.learning}</svg>;
+}
+
+function getCourseImage(course) {
+  const type = getCourseType(course.title, course.category);
+  return courseImages[type] || courseImages.mechanical;
+}
 
 function formatFee(value) {
   return new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(value);
@@ -125,13 +171,15 @@ function PageIntro({ eyebrow, title, text, action }) {
 }
 
 function CourseCard({ course }) {
+  const visualType = getCourseType(course.title, course.category);
   return (
     <Link to={'/courses/' + course.slug} className="course-card">
-      <div className="course-card-top"><span className="course-code">{course.badge || course.code || course.category}</span><span className="card-arrow"><Arrow diagonal /></span></div>
-      <span className="course-category">{course.category}</span>
-      <h3>{course.title}</h3>
-      <p>{course.summary}</p>
-      <div className="course-card-meta"><span>{course.duration}</span><span>{formatFee(course.fee)} listed fee</span></div>
+      <div className="course-card-image"><img src={getCourseImage(course)} alt={`${course.category} course`} loading="lazy" /><div className="course-card-top"><span className="course-visual-icon"><CourseIcon type={visualType} /></span><span className="card-arrow"><Arrow diagonal /></span></div></div>
+      <div className="course-card-body"><span className="course-category">{course.category}</span>
+        <h3>{course.title}</h3>
+        <p>{course.summary}</p>
+        <div className="course-card-meta"><span>{course.duration}</span><span>{formatFee(course.fee)} listed fee</span></div>
+      </div>
     </Link>
   );
 }
@@ -163,7 +211,7 @@ function HomePage() {
       <section className="section section-categories">
         <div className="shell">
           <div className="section-heading"><div><p className="eyebrow">Start with what interests you</p><h2>Find your learning direction.</h2></div><Link to="/courses" className="text-link">View all courses <Arrow /></Link></div>
-          <div className="category-grid">{categoryItems.map((item) => <Link to={item.path} className={'category-card ' + item.tone} key={item.title}><span className="category-icon">{item.icon}</span><div><h3>{item.title}</h3><p>{item.description}</p></div><span className="category-arrow"><Arrow diagonal /></span></Link>)}</div>
+          <div className="category-grid">{categoryItems.map((item) => <Link to={item.path} className={'category-card ' + item.tone} key={item.title}><span className="category-icon"><CourseIcon type={item.icon} /></span><div><h3>{item.title}</h3><p>{item.description}</p></div><span className="category-arrow"><Arrow diagonal /></span></Link>)}</div>
         </div>
       </section>
       <section className="section section-featured">
@@ -222,15 +270,16 @@ function CoursesPage({ route }) {
 
 function CourseDetailPage({ course, go }) {
   if (!course) return <NotFoundPage />;
+  const visualType = getCourseType(course.title, course.category);
   return (
     <>
       <div className="shell breadcrumb"><Link to="/courses">Courses</Link><span>/</span><span>{course.title}</span></div>
       <section className="course-detail-hero"><div className="shell detail-hero-grid">
         <div><p className="eyebrow"><span className="eyebrow-line" /> {course.category} programme</p><span className="course-code detail-code">{course.code}</span><h1>{course.title}</h1><p className="hero-lede">{course.summary}</p><div className="hero-actions"><button className="button button-primary" type="button" onClick={() => go('/apply?course=' + course.slug)}>Start an application <Arrow /></button><Link to="/contact" className="button button-quiet">Ask a question <Arrow /></Link></div></div>
-        <aside className="detail-summary-card"><p className="eyebrow">At a glance</p><div className="summary-row"><span>Duration</span><b>{course.duration}</b></div><div className="summary-row"><span>Eligibility</span><b>{course.eligibility}</b></div><div className="summary-row"><span>Listed course fee</span><b className="fee-large">{formatFee(course.fee)}</b></div><p className="data-note">Confirm current fees and admission requirements with EIPS.</p></aside>
+        <aside className="detail-visual-column"><div className="detail-visual"><img src={getCourseImage(course)} alt={`${course.title} learning environment`} /><span className="detail-visual-label"><CourseIcon type={visualType} /> {course.category} course</span></div><div className="detail-summary-card"><p className="eyebrow">At a glance</p><div className="summary-row"><span>Duration</span><b>{course.duration}</b></div><div className="summary-row"><span>Eligibility</span><b>{course.eligibility}</b></div><div className="summary-row"><span>Listed course fee</span><b className="fee-large">{formatFee(course.fee)}</b></div><p className="data-note">Confirm current fees and admission requirements with EIPS.</p></div></aside>
       </div></section>
       <section className="section detail-content-section"><div className="shell detail-content-grid">
-        <div><p className="eyebrow">What you’ll study</p><h2>Programme subjects</h2><p className="muted-copy">The subjects below are taken from the published course information. Ask EIPS for the latest complete syllabus and semester structure.</p><div className="subject-list">{course.subjects.map((subject, index) => <div className="subject-row" key={subject}><span>{String(index + 1).padStart(2, '0')}</span><b>{subject}</b><span className="subject-check">↗</span></div>)}</div></div>
+        <div><p className="eyebrow">What you’ll study</p><h2>Programme subjects</h2><p className="muted-copy">The subjects below are taken from the published course information. Ask EIPS for the latest complete syllabus and semester structure.</p><div className="subject-list">{course.subjects.map((subject) => <div className="subject-row" key={subject}><span className="subject-icon"><CourseIcon type={getCourseType(subject, course.title)} /></span><b>{subject}</b><span className="subject-check">↗</span></div>)}</div></div>
         <aside className="detail-aside"><div className="aside-card"><span className="aside-symbol">i</span><h3>Before you apply</h3><p>Confirm the course’s current availability, awarding details, eligibility, and total fees with the institute.</p><Link to="/contact" className="text-link">Contact EIPS <Arrow /></Link></div><div className="aside-card aside-card-ink"><p className="eyebrow eyebrow-light">Ready for the next step?</p><h3>Start your application.</h3><button className="button button-white" type="button" onClick={() => go('/apply?course=' + course.slug)}>Apply now <Arrow /></button></div></aside>
       </div></section>
     </>
