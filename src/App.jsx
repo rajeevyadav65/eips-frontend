@@ -104,64 +104,54 @@ function Arrow({ diagonal = false }) {
 function Brand({ onNavigate }) {
   return (
     <Link to="/" className="brand" onClick={onNavigate} aria-label="EIPS home">
-      <span className="brand-mark" aria-hidden="true"><span>EI</span><span>PS</span></span>
-      <span className="brand-name"><strong>Eastern Institute</strong><small>of Professional Studies</small></span>
+      <img className="brand-logo" src="https://www.eips.in/img/logo2.png" alt="Eastern Institute of Professional Study" />
     </Link>
   );
 }
 
 function Header({ onNavigate }) {
   const [open, setOpen] = useState(false);
+  const isHome = readRoute() === '/' || readRoute() === '/home';
   const close = () => {
     setOpen(false);
     if (onNavigate) onNavigate();
   };
 
   return (
-    <header className="site-header">
-      <div className="topline">
-        <div className="shell topline-inner">
-          <span><span className="top-dot" /> Monday–Friday · 8:00 AM–6:00 PM</span>
-          <div className="topline-links"><a href="tel:9899726347">Call 98997 26347</a><a href="mailto:info@eips.in">info@eips.in</a></div>
-        </div>
-      </div>
-      <div className="shell header-main">
+    <header className="eips-header">
+      <div className="eips-masthead"><div className="shell eips-masthead-inner">
         <Brand onNavigate={close} />
-        <button className="menu-toggle" type="button" aria-label={open ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={open} aria-controls="primary-navigation" onClick={() => setOpen(!open)}>
-          <span /><span /><span />
-        </button>
-        <nav id="primary-navigation" className={'primary-nav' + (open ? ' is-open' : '')} aria-label="Main navigation">
-          <Link to="/" onClick={close}>Home</Link>
-          <details className="nav-dropdown">
-            <summary>Courses <span aria-hidden="true">⌄</span></summary>
-            <div className="dropdown-panel">
-              <Link to="/courses" onClick={close}>All courses</Link>
-              <Link to="/courses/technical" onClick={close}>Technical</Link>
-              <Link to="/courses/management" onClick={close}>Management</Link>
-              <Link to="/courses/regular" onClick={close}>Regular</Link>
-            </div>
-          </details>
-          <Link to="/about" onClick={close}>About</Link>
-          <Link to="/partners" onClick={close}>Partners</Link>
-          <Link to="/students" onClick={close}>Student services</Link>
+        <div className="masthead-tools">
+          <div className="masthead-info"><span className="masthead-icon" aria-hidden="true">◷</span><p><b>WORKING TIME:</b><span>Monday - Friday: 08 AM - 06 PM</span></p></div>
+          <a className="masthead-info masthead-pay" href="https://www.payumoney.com/" target="_blank" rel="noreferrer"><span className="masthead-icon" aria-hidden="true">⌖</span><p><b>PAY YOUR FEES:</b><span>Online</span></p></a>
+        </div>
+      </div></div>
+      <div className="eips-nav-wrap"><div className="shell eips-nav-inner">
+        <button className="eips-menu-toggle" type="button" aria-label={open ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={open} aria-controls="primary-navigation" onClick={() => setOpen(!open)}><span /><span /><span /></button>
+        <nav id="primary-navigation" className={'eips-primary-nav' + (open ? ' is-open' : '')} aria-label="Main navigation">
+          <Link to="/" className={isHome ? 'active' : ''} onClick={close}>Home</Link>
+          <Link to="/about" onClick={close}>About us</Link>
+          <details className="eips-nav-dropdown"><summary>Courses</summary><div className="eips-dropdown-panel"><Link to="/courses" onClick={close}>All courses</Link><Link to="/courses/technical" onClick={close}>Technical courses</Link><Link to="/courses/management" onClick={close}>Management courses</Link><Link to="/courses/regular" onClick={close}>Regular courses</Link></div></details>
+          <Link to="/partners" onClick={close}>Academics partners</Link>
+          <details className="eips-nav-dropdown"><summary>Examination</summary><div className="eips-dropdown-panel"><Link to="/student/exam-help" onClick={close}>Exam information</Link><Link to="/student/grading" onClick={close}>Grading system</Link><Link to="/student/results" onClick={close}>Results</Link></div></details>
+          <Link to="/students" onClick={close}>Students corner</Link>
           <Link to="/contact" onClick={close}>Contact</Link>
-          <Link to="/apply" className="button button-small nav-apply" onClick={close}>Apply now <Arrow /></Link>
         </nav>
-      </div>
+      </div></div>
     </header>
   );
 }
 
 function Footer() {
   return (
-    <footer className="site-footer">
+    <footer className="site-footer eips-footer">
       <div className="shell footer-top">
-        <div className="footer-brand-col"><Brand /><p>Course information and student services in one place.</p></div>
-        <div><h3>Explore</h3><Link to="/courses">All courses</Link><Link to="/courses/technical">Technical</Link><Link to="/courses/management">Management</Link><Link to="/partners">Academic partners</Link></div>
-        <div><h3>Student services</h3><Link to="/students">Student corner</Link><Link to="/student/results">Results</Link><Link to="/student/verification">Student verification</Link><Link to="/student/exam-help">Exam information</Link></div>
-        <div><h3>Contact</h3><p>Mairang, West Khasi Hills District,<br />Meghalaya · 793120</p><a href="tel:9899726347">98997 26347</a><a href="mailto:info@eips.in">info@eips.in</a></div>
+        <div className="footer-brand-col"><Link to="/" className="brand footer-brand" aria-label="EIPS home"><img className="brand-logo" src="https://www.eips.in/img/logo2W.png" alt="Eastern Institute of Professional Study" /></Link><p>Eastern Institute of Professional Studies.</p><div className="footer-social"><a href="https://www.facebook.com/" aria-label="Facebook">f</a><a href="https://www.linkedin.com/" aria-label="LinkedIn">in</a><a href="https://www.youtube.com/" aria-label="YouTube">▶</a></div></div>
+        <div><h3>Useful link</h3><Link to="/">Home</Link><Link to="/about">About us</Link><Link to="/courses/technical">Technical courses</Link><Link to="/courses/management">Management courses</Link><Link to="/courses/regular">Regular courses</Link></div>
+        <div><h3>Useful link</h3><Link to="/courses">Specializations</Link><Link to="/student/exam-help">Download exam form</Link><Link to="/student/results">Results</Link><Link to="/apply">Download application form</Link><Link to="/contact">Contact</Link></div>
+        <div><h3>Contact</h3><p>Mairang, West Khasi Hills District,<br />Meghalaya - 793120</p><a href="tel:9899726347">9899726347</a><a href="mailto:info@eips.in">info@eips.in</a><p>Monday - Friday, 08:00AM - 06:00 PM</p></div>
       </div>
-      <div className="footer-bottom"><div className="shell footer-bottom-inner"><span>© {new Date().getFullYear()} Eastern Institute of Professional Studies</span><span>Programme details should be confirmed with the institute.</span></div></div>
+      <div className="footer-bottom"><div className="shell footer-bottom-inner"><span>© {new Date().getFullYear()} Eastern Institute of Professional Studies</span><span>Powered by <a href="https://softelixir.com/" target="_blank" rel="noreferrer">SoftElixir InfoTech (P) Ltd.</a></span></div></div>
     </footer>
   );
 }
@@ -185,58 +175,32 @@ function CourseCard({ course }) {
 }
 
 function HomePage() {
-  const featured = courses.slice(0, 3);
+  const courseCategories = [
+    { title: 'Technical courses', image: 'https://www.eips.in/img/techCourse.jpg', text: 'Diploma, Graduate courses and Post Graduate degree in Engineering Courses', to: '/courses/technical' },
+    { title: 'Management courses', image: 'https://www.eips.in/img/mgmtCourse.jpg', text: 'Diploma, Graduate courses and Post Graduate degree in Management Courses', to: '/courses/management' },
+    { title: 'Regular courses', image: 'https://www.eips.in/img/techCourse.jpg', text: 'Diploma, Graduate courses and Post Graduate degree in Engineering Courses', to: '/courses/regular' }
+  ];
+  const benefits = [
+    ['Corporate Environment', 'Understand the corporate environment in which a responsible business has to be conducted by a good corporate manager.'],
+    ['Ethics', 'Understand business situations, corporate governance, personal integrity, and values.'],
+    ['Management', 'Build leadership skills and learn to work effectively with groups and teams.'],
+    ['Global Vision', 'Develop a global view of business operations and professional responsibility.'],
+    ['Communication', 'Strengthen verbal, written, and presentation communication skills.'],
+    ['Decision Analysis', 'Build problem-solving skills to analyze situations, use facts, and draw conclusions.']
+  ];
   return (
     <>
-      <section className="hero">
-        <div className="shell hero-grid">
-          <div className="hero-copy">
-            <p className="eyebrow"><span className="eyebrow-line" /> Find your next step</p>
-            <h1>A clear path to your <em>next chapter.</em></h1>
-            <p className="hero-lede">Explore technical and management programmes, get the details you need, and find student services in one place.</p>
-            <div className="hero-actions"><Link to="/courses" className="button button-primary">Explore courses <Arrow /></Link><Link to="/students" className="button button-quiet">Student services <Arrow /></Link></div>
-            <div className="hero-footnote"><span className="check-badge">✓</span> Compare programme details before you apply</div>
-          </div>
-          <div className="hero-art" aria-label="Illustration of a student planning their next study step" role="img">
-            <div className="art-backdrop" /><div className="art-orbit orbit-one" /><div className="art-orbit orbit-two" />
-            <div className="art-book book-back"><span>LEARN</span></div>
-            <div className="art-book book-front"><span>YOUR<br />NEXT<br /><b>CHAPTER</b></span></div>
-            <div className="art-note note-top"><span className="note-icon">✦</span><span><b>Explore</b><small>Choose a course</small></span></div>
-            <div className="art-note note-bottom"><span className="note-icon note-orange">↗</span><span><b>Keep moving</b><small>One step at a time</small></span></div>
-            <div className="art-sticker">EIPS<br /><small>STUDENT<br />JOURNEY</small></div>
-          </div>
-        </div>
-        <div className="hero-bottom"><div className="shell hero-bottom-inner"><span>Technical programmes</span><i /><span>Management programmes</span><i /><span>Student services</span></div></div>
+      <section className="original-home-hero" role="img" aria-label="Students at the Eastern Institute of Professional Studies">
+        <div className="shell original-hero-copy"><p>Welcome to our institute</p><h1>Eastern Institute of Professional Study</h1><span>An investment in knowledge pays the best interest.</span></div>
       </section>
-      <section className="section section-categories">
-        <div className="shell">
-          <div className="section-heading"><div><p className="eyebrow">Start with what interests you</p><h2>Find your learning direction.</h2></div><Link to="/courses" className="text-link">View all courses <Arrow /></Link></div>
-          <div className="category-grid">{categoryItems.map((item) => <Link to={item.path} className={'category-card ' + item.tone} key={item.title}><span className="category-icon"><CourseIcon type={item.icon} /></span><div><h3>{item.title}</h3><p>{item.description}</p></div><span className="category-arrow"><Arrow diagonal /></span></Link>)}</div>
-        </div>
-      </section>
-      <section className="section section-featured">
-        <div className="shell">
-          <div className="section-heading"><div><p className="eyebrow">A few programmes to explore</p><h2>Featured courses</h2></div><Link to="/courses" className="text-link">Browse the catalogue <Arrow /></Link></div>
-          <div className="course-grid">{featured.map((course) => <CourseCard key={course.slug} course={course} />)}</div>
-          <p className="data-note">Fees and eligibility shown here are listed on the current EIPS website and may change. Confirm the latest details with the institute.</p>
-        </div>
-      </section>
-      <section className="section student-strip">
-        <div className="shell student-strip-inner">
-          <div className="student-strip-copy"><p className="eyebrow eyebrow-light">Already studying with EIPS?</p><h2>Student information,<br />right where you need it.</h2><p>Find results, verification, and examination resources from one student services area.</p><Link to="/students" className="button button-white">Open student services <Arrow /></Link></div>
-          <div className="service-mini-grid">
-            <Link to="/student/results" className="service-mini"><span>01</span><b>Results</b><Arrow diagonal /></Link>
-            <Link to="/student/verification" className="service-mini"><span>02</span><b>Verification</b><Arrow diagonal /></Link>
-            <Link to="/student/exam-help" className="service-mini"><span>03</span><b>Exam information</b><Arrow diagonal /></Link>
-            <Link to="/student/grading" className="service-mini"><span>04</span><b>Grading system</b><Arrow diagonal /></Link>
-          </div>
-        </div>
-      </section>
-      <section className="section section-contact-cta"><div className="shell contact-banner"><div><p className="eyebrow">Need help choosing?</p><h2>Talk through your questions.</h2><p>Reach out to the institute for current course, fee, and admission information.</p></div><Link to="/contact" className="button button-primary">Contact EIPS <Arrow /></Link></div></section>
+      <section className="original-news-strip"><div className="shell original-news-inner"><div className="original-news-label"><span aria-hidden="true">▤</span><h2>Latest news</h2></div><p className="original-news-message">New enrollment for 2025 session! Enhance your professional career with various certificate/diploma programmes.</p><div><Link to="/student/results">Results</Link><Link to="/apply">Application form</Link></div></div></section>
+      <section className="home-welcome-section"><div className="shell home-welcome-grid"><div className="home-welcome-copy"><h2>Welcome to our institute</h2><p className="home-welcome-subtitle">Eastern Institute of Professional Studies</p><div className="home-welcome-points"><p className="home-welcome-point"><span className="home-point-number">1</span><span>We (EASTERN INSTITUTE OF PROFESSIONAL STUDIES) (EIPS) are extremely proud of our ongoing tradition of excellence in imparting Fast Track Distance Learning Management Education &amp; Regular programmes in India. Today, we consistently provide ongoing measurable outcomes to substantiate our legacy of quality in business and management education as above. We welcome you to discover for yourself the other dimensions that make (EASTERN INSTITUTE OF PROFESSIONAL STUDIES) (EIPS) a fountainhead of managerial talents.</span></p><p className="home-welcome-point"><span className="home-point-number">2</span><span>(EASTERN INSTITUTE OF PROFESSIONAL STUDIES) (EIPS) is an autonomous body, comes under the non-profitable EASTERN EDUCATION TRUST dedicated to the development of personality and skills in the Students with its quality education &amp; research methodology. The Institute stands for humanism and tolerance, for reason, for adventure of ideas and for the search of truth. It stands for the forward march of the human race towards even higher objectives.</span></p></div></div></div></section>
+      <section className="home-courses-section"><div className="shell"><div className="home-section-heading"><h2>Our courses</h2></div><div className="home-course-categories">{courseCategories.map((item) => <article className="home-course-category" key={item.title}><div className="home-course-image"><img src={item.image} alt="" loading="lazy" /><p>{item.title}</p></div><div className="home-course-content"><h3>{item.text}</h3><Link to={item.to} className="home-register">Register <Arrow /></Link></div></article>)}</div></div></section>
+      <section className="home-enrollment-section"><div className="shell"><div className="home-enrollment-heading"><h2>Enrollment</h2><p>Get started with us to explore the exciting</p></div><div className="enrollment-steps">{[['Contact', 'Contacting the institution can be done online or over the phone through the website. Alternatively, students may also obtain the contact information through any alumni or recommendation network. Our counseling team will get in touch as soon as possible.'], ['Consulting', 'Consultation will be done by one of our team members of the counseling department. All concerns and queries regarding courses and admittance will be resolved by our team member. They will consistently be in touch for any additional clarification. Once students are all satisfied with the pertinent information, they can move ahead for the registration procedure.'], ['Registration', 'Registration will be completed after the submission of required academic documents, a duly filled registration form and course fees. It can be completed either online by your own or with the guidance of counselling team.']].map(([title, text], index) => <article className="enrollment-step" key={title}><span>{index + 1}</span><div><h3>{title}</h3><p>{text}</p></div></article>)}</div><img className="home-enrollment-image" src="https://www.eips.in/img/encroll-img.jpg" alt="EIPS students" loading="lazy" /></div></section>
+      <section className="home-benefits-section"><div className="shell"><div className="home-section-heading benefits-heading"><h2>Course benefit</h2><p>With our courses you will be able to :</p></div><div className="home-benefits-grid">{benefits.map(([title, text], index) => <article className="home-benefit" key={title}><img src={`https://www.eips.in/img/services-icons/${index + 1}.png`} alt="" loading="lazy" /><div><h3>{title}</h3><p>{index === 1 ? 'Empower yourself with the skills of understanding business situations, laws regarding corporate governance and the role of your personal integrity and values.' : index === 2 ? 'Equip yourself with the leadership skills and help you to understand group and individual dynamics to work effectively in teams.' : index === 3 ? 'Have the global vision of business operations and a high level of responsibilities. This makes the difference with most specialized masters.' : index === 4 ? 'Acquire enhanced verbal, written and presentation communication skills.' : index === 5 ? 'Develop problem solving skills which will help you to analyze uncertain situations, utilize facts and draw conclusions out of it.' : text}</p></div></article>)}</div></div></section>
     </>
   );
 }
-
 function CoursesPage({ route }) {
   const part = route.split('?')[0].split('/')[2] || 'all';
   const category = part === 'technical' ? 'Technical' : part === 'management' ? 'Management' : part === 'regular' ? 'Regular' : 'All';
