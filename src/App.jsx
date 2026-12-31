@@ -113,7 +113,17 @@ function Header({ onNavigate }) {
   const [open, setOpen] = useState(false);
   const route = readRoute();
   const isHome = route === '/' || route === '/home';
+  const isCourses = route === '/courses' || route.startsWith('/courses/');
+  const isExamination = route === '/student/exam-help' || route === '/student/grading';
   const isStudents = route === '/students' || route.startsWith('/student/') || route === '/apply';
+  const supportsHover = () => window.matchMedia('(hover: hover)').matches;
+  const openDropdownOnHover = (event) => { if (supportsHover()) event.currentTarget.open = true; };
+  const closeDropdownOnLeave = (event) => { if (supportsHover()) event.currentTarget.open = false; };
+  const toggleDropdown = (event) => {
+    event.preventDefault();
+    const dropdown = event.currentTarget.parentElement;
+    dropdown.open = supportsHover() && event.detail > 0 ? true : !dropdown.open;
+  };
   const close = (event) => {
     setOpen(false);
     event?.currentTarget?.closest('details')?.removeAttribute('open');
@@ -134,25 +144,15 @@ function Header({ onNavigate }) {
         <nav id="primary-navigation" className={'eips-primary-nav' + (open ? ' is-open' : '')} aria-label="Main navigation">
           <Link to="/" className={isHome ? 'active' : ''} onClick={close}>Home</Link>
           <Link to="/about" onClick={close}>About us</Link>
-          <details className="eips-nav-dropdown"><summary>Courses</summary><div className="eips-dropdown-panel"><Link to="/courses" onClick={close}>All courses</Link><Link to="/courses/technical" onClick={close}>Technical courses</Link><Link to="/courses/management" onClick={close}>Management courses</Link><Link to="/courses/regular" onClick={close}>Regular courses</Link></div></details>
+          <details className="eips-nav-dropdown eips-match-dropdown" onMouseEnter={openDropdownOnHover} onMouseLeave={closeDropdownOnLeave}><summary className={isCourses ? 'active' : ''} onClick={toggleDropdown}>Courses</summary><div className="eips-dropdown-panel"><Link to="/courses" onClick={close}>All courses</Link><Link to="/courses/technical" onClick={close}>Technical courses</Link><Link to="/courses/management" onClick={close}>Management courses</Link><Link to="/courses/regular" onClick={close}>Regular courses</Link></div></details>
           <Link to="/partners" onClick={close}>Academics partners</Link>
-          <details className="eips-nav-dropdown"><summary>Examination</summary><div className="eips-dropdown-panel"><Link to="/student/exam-help" onClick={close}>Exam information</Link><Link to="/student/grading" onClick={close}>Grading system</Link><Link to="/student/results" onClick={close}>Results</Link></div></details>
+          <details className="eips-nav-dropdown eips-match-dropdown" onMouseEnter={openDropdownOnHover} onMouseLeave={closeDropdownOnLeave}><summary className={isExamination ? 'active' : ''} onClick={toggleDropdown}>Examination</summary><div className="eips-dropdown-panel"><Link to="/student/exam-help" onClick={close}>Exam information</Link><Link to="/student/grading" onClick={close}>Grading system</Link><Link to="/student/results" onClick={close}>Results</Link></div></details>
           <details
-            className="eips-nav-dropdown eips-students-dropdown"
-            onMouseEnter={(event) => { if (window.matchMedia('(hover: hover)').matches) event.currentTarget.open = true; }}
-            onMouseLeave={(event) => { if (window.matchMedia('(hover: hover)').matches) event.currentTarget.open = false; }}
-            onFocus={(event) => { event.currentTarget.open = true; }}
-            onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false; }}
+            className="eips-nav-dropdown eips-match-dropdown"
+            onMouseEnter={openDropdownOnHover}
+            onMouseLeave={closeDropdownOnLeave}
           >
-            <summary
-              className={isStudents ? 'active' : ''}
-              onClick={(event) => {
-                if (window.matchMedia('(hover: hover)').matches) {
-                  event.preventDefault();
-                  event.currentTarget.parentElement.open = true;
-                }
-              }}
-            >Students corner</summary>
+            <summary className={isStudents ? 'active' : ''} onClick={toggleDropdown}>Students corner</summary>
             <div className="eips-dropdown-panel">
               <Link to="/student/results" onClick={close}>Results</Link>
               <Link to="/apply" onClick={close}>Online application form</Link>
