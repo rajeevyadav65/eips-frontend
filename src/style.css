@@ -473,12 +473,26 @@ textarea.form-control { resize: vertical; }
 .eips-primary-nav > a, .eips-nav-dropdown > summary { min-height: 49px; display: flex; align-items: center; padding: 0 19px; color: #fff; font-size: 12px; font-weight: 700; text-transform: uppercase; white-space: nowrap; list-style: none; cursor: pointer; }
 .eips-nav-dropdown > summary::-webkit-details-marker { display: none; }
 .eips-primary-nav > a:hover, .eips-nav-dropdown > summary:hover, .eips-primary-nav > a.active { background: var(--orange); color: #fff; }
+.eips-nav-dropdown > summary.active, .eips-nav-dropdown[open] > summary { background: var(--orange); color: #fff; }
 .eips-nav-dropdown { position: relative; }
 .eips-dropdown-panel { position: absolute; z-index: 15; top: 49px; left: 0; min-width: 205px; display: none; padding: 6px 0; background: #fff; box-shadow: 0 9px 22px rgba(0,0,0,.18); }
 .eips-nav-dropdown[open] .eips-dropdown-panel { display: grid; }
 .eips-dropdown-panel a { padding: 11px 16px; color: #333; font-size: 12px; }
 .eips-dropdown-panel a:hover { background: #f5f5f5; color: var(--orange-dark); }
+.eips-students-dropdown .eips-dropdown-panel { width: 265px; min-width: 265px; padding: 0; background: #c9c9c9; box-shadow: 0 9px 22px rgba(0,0,0,.16); }
+.eips-students-dropdown .eips-dropdown-panel a { padding: 11px 24px; color: #fff; font-size: 13px; font-weight: 700; line-height: 1.45; text-transform: uppercase; }
+.eips-students-dropdown .eips-dropdown-panel a:hover { background: #b9b9b9; color: #fff; }
 .eips-menu-toggle { display: none; }
+@media (hover: hover) and (min-width: 951px) {
+  .eips-students-dropdown:hover > .eips-dropdown-panel,
+  .eips-students-dropdown:focus-within > .eips-dropdown-panel { display: grid; }
+  .eips-students-dropdown:hover > summary,
+  .eips-students-dropdown:focus-within > summary { background: var(--orange); color: #fff; }
+}
+@media (max-width: 950px) {
+  .eips-students-dropdown .eips-dropdown-panel { width: 100%; min-width: 0; box-shadow: none; }
+  .eips-students-dropdown .eips-dropdown-panel a { padding-right: 14px; padding-left: 14px; }
+}
 .original-home-hero { height: 380px; position: relative; overflow: hidden; color: #fff; background: #263145 url('https://www.eips.in/img/hero-slider/1.jpg') center 42% / cover no-repeat; }
 .original-home-hero::before { position: absolute; inset: 0; content: ''; background: linear-gradient(90deg, rgba(0,0,0,.58), rgba(0,0,0,.23) 58%, rgba(0,0,0,.04)); }
 .original-hero-copy { position: relative; z-index: 1; padding-top: 217px; }
@@ -691,4 +705,71 @@ textarea.form-control { resize: vertical; }
   .page-intro-has-image .page-intro-inner { display: flex; align-items: stretch; flex-direction: column; gap: 22px; }
   .page-intro-image { height: 190px; }
   .page-intro-action { margin-top: 17px; }
+}
+
+/* Give each major page section a clear, relevant visual and keep the layouts responsive. */
+.original-home-hero { background-image: linear-gradient(90deg, rgba(0,0,0,.65), rgba(0,0,0,.15)), url('/images/business.jpg'); }
+.home-welcome-section { background: #161616; }
+.home-welcome-section::before { background: linear-gradient(90deg, rgba(0,0,0,.85), rgba(0,0,0,.45)); }
+.home-welcome-grid { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(250px,.8fr); align-items: center; gap: 42px; }
+.home-welcome-copy { max-width: none; }
+.home-welcome-image { width: 100%; height: 340px; max-height: none; border-radius: 7px; object-fit: cover; box-shadow: 0 18px 38px rgba(0,0,0,.28); }
+.home-enrollment-section { background-image: linear-gradient(rgba(8,8,20,.78),rgba(8,8,20,.78)), url('/images/mechanical.jpg'); }
+.eips-footer { background-image: linear-gradient(rgba(2,0,49,.92),rgba(2,0,49,.97)), url('/images/computing.jpg'); }
+.benefit-icon { width: 54px; height: 54px; flex: 0 0 54px; display: grid; place-items: center; border-radius: 12px; background: #fff0e9; color: var(--orange-dark); }
+.benefit-icon .course-icon-svg { width: 29px; height: 29px; }
+.partner-card { overflow: hidden; padding: 0; }
+.partner-image { width: 100%; height: 185px; display: block; object-fit: cover; }
+.partner-card > :not(.partner-image) { margin-right: 27px; margin-left: 27px; }
+.partner-card > .partner-monogram { position: relative; z-index: 1; margin-top: -28px; margin-bottom: 14px; border: 4px solid #fff; }
+.partner-card > .eyebrow { margin-top: 0; margin-bottom: 8px; }
+.partner-card > h2 { margin-top: 0; }
+.partner-card > .text-link { display: inline-flex; margin-top: 2px; margin-bottom: 25px; }
+.service-grid { align-items: stretch; }
+.service-card { min-height: 330px; overflow: hidden; padding: 0; }
+.service-card-image { width: 100%; height: 145px; display: block; object-fit: cover; }
+.service-number { position: absolute; top: 13px; left: 14px; margin: 0; padding: 6px 8px; border-radius: 30px; background: rgba(255,255,255,.94); color: var(--navy); }
+.service-icon { top: 158px; right: 18px; }
+.service-card > h2, .service-card > p, .service-card > .text-link { margin-right: 20px; margin-left: 20px; }
+.service-card h2 { margin-top: 17px; }
+.service-card p { min-height: 38px; }
+.service-card > .text-link { display: inline-flex; margin-bottom: 20px; }
+.resource-banner-copy { display: grid; grid-template-columns: 190px minmax(0,1fr); align-items: center; gap: 22px; }
+.resource-banner-copy > img { width: 190px; height: 135px; border-radius: 6px; object-fit: cover; }
+.resource-card { overflow: hidden; padding: 0 21px 21px; }
+.resource-card-image { width: calc(100% + 42px); height: 145px; display: block; margin: 0 -21px 18px; object-fit: cover; }
+.resource-card .resource-icon { margin-bottom: 15px; }
+.resource-card h2 { margin-top: 0; }
+.grading-panel { display: grid; grid-template-columns: minmax(190px,.55fr) minmax(0,1fr); align-items: center; gap: 27px; overflow: hidden; padding: 0 25px 0 0; }
+.grading-panel > img { width: 100%; height: 260px; display: block; object-fit: cover; }
+.grading-panel .empty-icon { display: none; }
+.lookup-help { overflow: hidden; padding: 0 23px 23px; }
+.lookup-help > img { width: calc(100% + 46px); height: 165px; display: block; margin: 0 -23px 20px; object-fit: cover; }
+.lookup-help .help-symbol, .lookup-help > p, .lookup-help > h2, .lookup-help > .text-link { margin-left: 0; }
+.application-aside { overflow: hidden; padding: 0 22px 22px; }
+.application-aside > img { width: calc(100% + 44px); height: 158px; display: block; margin: 0 -22px 19px; object-fit: cover; }
+.contact-image { width: 100%; height: 190px; display: block; margin-bottom: 5px; border-radius: 7px; object-fit: cover; }
+@media (max-width: 767px) {
+  .home-welcome-grid { grid-template-columns: 1fr; gap: 23px; }
+  .home-welcome-image { height: 230px; }
+  .resource-banner-copy { grid-template-columns: 1fr; gap: 17px; }
+  .resource-banner-copy > img { width: 100%; height: 180px; }
+  .grading-panel { grid-template-columns: 1fr; gap: 20px; padding: 0 0 22px; }
+  .grading-panel > img { height: 190px; }
+  .grading-panel > div { padding: 0 21px; }
+  .partner-card > :not(.partner-image) { margin-right: 21px; margin-left: 21px; }
+  .service-card { min-height: 0; }
+  .service-card-image { height: 185px; }
+  .service-icon { top: 198px; }
+  .service-card > .text-link { margin-bottom: 20px; }
+}
+@media (min-width: 768px) and (max-width: 950px) {
+  .eips-nav-inner { position: relative; min-height: 50px; }
+  .eips-menu-toggle { width: 54px; height: 50px; display: grid; align-content: center; gap: 5px; margin-left: auto; padding: 12px 16px; border: 0; background: transparent; }
+  .eips-menu-toggle span { height: 2px; display: block; background: #fff; }
+  .eips-primary-nav { position: absolute; z-index: 12; top: 50px; right: 0; left: 0; min-height: 0; display: none; padding: 8px 19px 16px; background: #020031; }
+  .eips-primary-nav.is-open { display: flex; flex-direction: column; align-items: stretch; }
+  .eips-primary-nav > a, .eips-nav-dropdown > summary { min-height: 42px; padding: 0 10px; border-bottom: 1px solid rgba(255,255,255,.13); font-size: 11px; }
+  .eips-dropdown-panel { position: static; min-width: 0; }
+  .eips-nav-dropdown[open] { display: contents; }
 }

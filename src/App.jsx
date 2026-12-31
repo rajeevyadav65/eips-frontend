@@ -111,9 +111,12 @@ function Brand({ onNavigate }) {
 
 function Header({ onNavigate }) {
   const [open, setOpen] = useState(false);
-  const isHome = readRoute() === '/' || readRoute() === '/home';
-  const close = () => {
+  const route = readRoute();
+  const isHome = route === '/' || route === '/home';
+  const isStudents = route === '/students' || route.startsWith('/student/') || route === '/apply';
+  const close = (event) => {
     setOpen(false);
+    event?.currentTarget?.closest('details')?.removeAttribute('open');
     if (onNavigate) onNavigate();
   };
 
@@ -134,7 +137,15 @@ function Header({ onNavigate }) {
           <details className="eips-nav-dropdown"><summary>Courses</summary><div className="eips-dropdown-panel"><Link to="/courses" onClick={close}>All courses</Link><Link to="/courses/technical" onClick={close}>Technical courses</Link><Link to="/courses/management" onClick={close}>Management courses</Link><Link to="/courses/regular" onClick={close}>Regular courses</Link></div></details>
           <Link to="/partners" onClick={close}>Academics partners</Link>
           <details className="eips-nav-dropdown"><summary>Examination</summary><div className="eips-dropdown-panel"><Link to="/student/exam-help" onClick={close}>Exam information</Link><Link to="/student/grading" onClick={close}>Grading system</Link><Link to="/student/results" onClick={close}>Results</Link></div></details>
-          <Link to="/students" onClick={close}>Students corner</Link>
+          <details className="eips-nav-dropdown eips-students-dropdown">
+            <summary className={isStudents ? 'active' : ''}>Students corner</summary>
+            <div className="eips-dropdown-panel">
+              <Link to="/student/results" onClick={close}>Results</Link>
+              <Link to="/apply" onClick={close}>Online application form</Link>
+              <a href="https://www.eips.in/applicationForm.pdf" target="_blank" rel="noreferrer" onClick={close}>Download application form</a>
+              <Link to="/student/verification" onClick={close}>Students verification</Link>
+            </div>
+          </details>
           <Link to="/contact" onClick={close}>Contact</Link>
         </nav>
       </div></div>
@@ -164,7 +175,7 @@ function CourseCard({ course }) {
   const visualType = getCourseType(course.title, course.category);
   return (
     <Link to={'/courses/' + course.slug} className="course-card">
-      <div className="course-card-image"><img src={getCourseImage(course)} alt={`${course.category} course`} loading="lazy" /><div className="course-card-top"><span className="course-visual-icon"><CourseIcon type={visualType} /></span><span className="card-arrow"><Arrow diagonal /></span></div></div>
+      <div className="course-card-image"><img src={getCourseImage(course)} alt={`${course.title} course image`} loading="lazy" /><div className="course-card-top"><span className="course-visual-icon"><CourseIcon type={visualType} /></span><span className="card-arrow"><Arrow diagonal /></span></div></div>
       <div className="course-card-body"><span className="course-category">{course.category}</span>
         <h3>{course.title}</h3>
         <p>{course.summary}</p>
@@ -176,9 +187,9 @@ function CourseCard({ course }) {
 
 function HomePage() {
   const courseCategories = [
-    { title: 'Technical courses', image: 'https://www.eips.in/img/techCourse.jpg', text: 'Diploma, Graduate courses and Post Graduate degree in Engineering Courses', to: '/courses/technical' },
-    { title: 'Management courses', image: 'https://www.eips.in/img/mgmtCourse.jpg', text: 'Diploma, Graduate courses and Post Graduate degree in Management Courses', to: '/courses/management' },
-    { title: 'Regular courses', image: 'https://www.eips.in/img/techCourse.jpg', text: 'Diploma, Graduate courses and Post Graduate degree in Engineering Courses', to: '/courses/regular' }
+    { title: 'Technical courses', image: '/images/mechanical.jpg', alt: 'Students learning in an engineering workshop', text: 'Diploma, graduate, and postgraduate programmes in engineering and computing.', to: '/courses/technical' },
+    { title: 'Management courses', image: '/images/business.jpg', alt: 'Students reviewing a business course project', text: 'Diploma, graduate, and postgraduate programmes in management.', to: '/courses/management' },
+    { title: 'Regular courses', image: '/images/computing.jpg', alt: 'Student using a computer for learning', text: 'Regular and vocational programme information, with guidance from EIPS.', to: '/courses/regular' }
   ];
   const benefits = [
     ['Corporate Environment', 'Understand the corporate environment in which a responsible business has to be conducted by a good corporate manager.'],
@@ -193,11 +204,11 @@ function HomePage() {
       <section className="original-home-hero" role="img" aria-label="Students at the Eastern Institute of Professional Studies">
         <div className="shell original-hero-copy"><p>Welcome to our institute</p><h1>Eastern Institute of Professional Study</h1><span>An investment in knowledge pays the best interest.</span></div>
       </section>
-      <section className="original-news-strip"><div className="shell original-news-inner"><div className="original-news-label"><span aria-hidden="true">▤</span><h2>Latest news</h2></div><p className="original-news-message">New enrollment for 2025 session! Enhance your professional career with various certificate/diploma programmes.</p><div><Link to="/student/results">Results</Link><Link to="/apply">Application form</Link></div></div></section>
-      <section className="home-welcome-section"><div className="shell home-welcome-grid"><div className="home-welcome-copy"><h2>Welcome to our institute</h2><p className="home-welcome-subtitle">Eastern Institute of Professional Studies</p><div className="home-welcome-points"><p className="home-welcome-point"><span className="home-point-number">1</span><span>We (EASTERN INSTITUTE OF PROFESSIONAL STUDIES) (EIPS) are extremely proud of our ongoing tradition of excellence in imparting Fast Track Distance Learning Management Education &amp; Regular programmes in India. Today, we consistently provide ongoing measurable outcomes to substantiate our legacy of quality in business and management education as above. We welcome you to discover for yourself the other dimensions that make (EASTERN INSTITUTE OF PROFESSIONAL STUDIES) (EIPS) a fountainhead of managerial talents.</span></p><p className="home-welcome-point"><span className="home-point-number">2</span><span>(EASTERN INSTITUTE OF PROFESSIONAL STUDIES) (EIPS) is an autonomous body, comes under the non-profitable EASTERN EDUCATION TRUST dedicated to the development of personality and skills in the Students with its quality education &amp; research methodology. The Institute stands for humanism and tolerance, for reason, for adventure of ideas and for the search of truth. It stands for the forward march of the human race towards even higher objectives.</span></p></div></div></div></section>
-      <section className="home-courses-section"><div className="shell"><div className="home-section-heading"><h2>Our courses</h2></div><div className="home-course-categories">{courseCategories.map((item) => <article className="home-course-category" key={item.title}><div className="home-course-image"><img src={item.image} alt="" loading="lazy" /><p>{item.title}</p></div><div className="home-course-content"><h3>{item.text}</h3><Link to={item.to} className="home-register">Register <Arrow /></Link></div></article>)}</div></div></section>
-      <section className="home-enrollment-section"><div className="shell"><div className="home-enrollment-heading"><h2>Enrollment</h2><p>Get started with us to explore the exciting</p></div><div className="enrollment-steps">{[['Contact', 'Contacting the institution can be done online or over the phone through the website. Alternatively, students may also obtain the contact information through any alumni or recommendation network. Our counseling team will get in touch as soon as possible.'], ['Consulting', 'Consultation will be done by one of our team members of the counseling department. All concerns and queries regarding courses and admittance will be resolved by our team member. They will consistently be in touch for any additional clarification. Once students are all satisfied with the pertinent information, they can move ahead for the registration procedure.'], ['Registration', 'Registration will be completed after the submission of required academic documents, a duly filled registration form and course fees. It can be completed either online by your own or with the guidance of counselling team.']].map(([title, text], index) => <article className="enrollment-step" key={title}><span>{index + 1}</span><div><h3>{title}</h3><p>{text}</p></div></article>)}</div><img className="home-enrollment-image" src="https://www.eips.in/img/encroll-img.jpg" alt="EIPS students" loading="lazy" /></div></section>
-      <section className="home-benefits-section"><div className="shell"><div className="home-section-heading benefits-heading"><h2>Course benefit</h2><p>With our courses you will be able to :</p></div><div className="home-benefits-grid">{benefits.map(([title, text], index) => <article className="home-benefit" key={title}><img src={`https://www.eips.in/img/services-icons/${index + 1}.png`} alt="" loading="lazy" /><div><h3>{title}</h3><p>{index === 1 ? 'Empower yourself with the skills of understanding business situations, laws regarding corporate governance and the role of your personal integrity and values.' : index === 2 ? 'Equip yourself with the leadership skills and help you to understand group and individual dynamics to work effectively in teams.' : index === 3 ? 'Have the global vision of business operations and a high level of responsibilities. This makes the difference with most specialized masters.' : index === 4 ? 'Acquire enhanced verbal, written and presentation communication skills.' : index === 5 ? 'Develop problem solving skills which will help you to analyze uncertain situations, utilize facts and draw conclusions out of it.' : text}</p></div></article>)}</div></div></section>
+      <section className="original-news-strip"><div className="shell original-news-inner"><div className="original-news-label"><span aria-hidden="true">▤</span><h2>Latest news</h2></div><p className="original-news-message">Explore EIPS certificate and diploma programmes. Contact the institute for current enrollment dates and course details.</p><div><Link to="/student/results">Results</Link><Link to="/apply">Application form</Link></div></div></section>
+      <section className="home-welcome-section"><div className="shell home-welcome-grid"><div className="home-welcome-copy"><h2>Welcome to our institute</h2><p className="home-welcome-subtitle">Eastern Institute of Professional Studies</p><div className="home-welcome-points"><p className="home-welcome-point"><span className="home-point-number">1</span><span>We (EASTERN INSTITUTE OF PROFESSIONAL STUDIES) (EIPS) are extremely proud of our ongoing tradition of excellence in imparting Fast Track Distance Learning Management Education &amp; Regular programmes in India. Today, we consistently provide ongoing measurable outcomes to substantiate our legacy of quality in business and management education as above. We welcome you to discover for yourself the other dimensions that make (EASTERN INSTITUTE OF PROFESSIONAL STUDIES) (EIPS) a fountainhead of managerial talents.</span></p><p className="home-welcome-point"><span className="home-point-number">2</span><span>(EASTERN INSTITUTE OF PROFESSIONAL STUDIES) (EIPS) is an autonomous body, comes under the non-profitable EASTERN EDUCATION TRUST dedicated to the development of personality and skills in the Students with its quality education &amp; research methodology. The Institute stands for humanism and tolerance, for reason, for adventure of ideas and for the search of truth. It stands for the forward march of the human race towards even higher objectives.</span></p></div></div><img className="home-welcome-image" src="/images/business.jpg" alt="Students learning together in a business programme" loading="lazy" /></div></section>
+      <section className="home-courses-section"><div className="shell"><div className="home-section-heading"><h2>Our courses</h2></div><div className="home-course-categories">{courseCategories.map((item) => <article className="home-course-category" key={item.title}><div className="home-course-image"><img src={item.image} alt={item.alt} loading="lazy" /><p>{item.title}</p></div><div className="home-course-content"><h3>{item.text}</h3><Link to={item.to} className="home-register">Explore courses <Arrow /></Link></div></article>)}</div></div></section>
+      <section className="home-enrollment-section"><div className="shell"><div className="home-enrollment-heading"><h2>Enrollment</h2><p>Get started with us and explore your next step</p></div><div className="enrollment-steps">{[['Contact', 'Contact the institute online or by phone. The counseling team can help with course questions and next steps.'], ['Consulting', 'Discuss programme details, eligibility, and fees with a counseling team member before deciding.'], ['Registration', 'Ask EIPS for the current form, required documents, and registration process before submitting an application.']].map(([title, text], index) => <article className="enrollment-step" key={title}><span>{index + 1}</span><div><h3>{title}</h3><p>{text}</p></div></article>)}</div><img className="home-enrollment-image" src="/images/business.jpg" alt="Students taking part in a learning session" loading="lazy" /></div></section>
+      <section className="home-benefits-section"><div className="shell"><div className="home-section-heading benefits-heading"><h2>Course benefits</h2><p>Skills and knowledge you can build through study</p></div><div className="home-benefits-grid">{benefits.map(([title, text], index) => <article className="home-benefit" key={title}><span className="benefit-icon"><CourseIcon type={['business', 'business', 'learning', 'learning', 'learning', 'engineering'][index]} /></span><div><h3>{title}</h3><p>{index === 1 ? 'Empower yourself with the skills of understanding business situations, laws regarding corporate governance and the role of your personal integrity and values.' : index === 2 ? 'Equip yourself with the leadership skills and help you to understand group and individual dynamics to work effectively in teams.' : index === 3 ? 'Have the global vision of business operations and a high level of responsibilities. This makes the difference with most specialized masters.' : index === 4 ? 'Acquire enhanced verbal, written and presentation communication skills.' : index === 5 ? 'Develop problem solving skills which will help you to analyze uncertain situations, utilize facts and draw conclusions out of it.' : text}</p></div></article>)}</div></div></section>
     </>
   );
 }
@@ -213,7 +224,7 @@ function CoursesPage({ route }) {
 
   return (
     <>
-      <PageIntro eyebrow="Course catalogue" title={category === 'All' ? 'Explore programmes.' : category + ' programmes.'} text="Compare programme length, listed fees, eligibility, and subjects. Contact EIPS to confirm current details before applying." />
+      <PageIntro eyebrow="Course catalogue" title={category === 'All' ? 'Explore programmes.' : category + ' programmes.'} text="Compare programme length, listed fees, eligibility, and subjects. Contact EIPS to confirm current details before applying." image={category === 'Management' ? '/images/business.jpg' : category === 'Regular' ? '/images/computing.jpg' : '/images/mechanical.jpg'} imageAlt={category === 'Management' ? 'Students reviewing a business course project' : category === 'Regular' ? 'Student using a computer for learning' : 'Students learning in an engineering workshop'} />
       <section className="section catalogue-section"><div className="shell">
         <div className="catalogue-toolbar">
           <div className="filter-pills" aria-label="Filter courses by category">{['All', 'Technical', 'Management', 'Regular'].map((item) => <Link key={item} to={item === 'All' ? '/courses' : '/courses/' + item.toLowerCase()} className={'filter-pill' + (category === item ? ' active' : '')}>{item}</Link>)}</div>
@@ -254,7 +265,7 @@ function AboutPage() {
   return (
     <>
       <PageIntro eyebrow="About EIPS" title="Learn with a clear view of what comes next." text="Eastern Institute of Professional Studies presents technical and management programmes alongside information and services for applicants and students." image="/images/business.jpg" imageAlt="Students discussing a course project together" action={<Link to="/contact" className="button button-primary">Get in touch <Arrow /></Link>} />
-      <section className="section about-section"><div className="shell about-grid"><div className="about-visual"><img src="https://www.eips.in/img/encroll-img.jpg" alt="Students celebrating and learning together" loading="lazy" /><div className="about-statement"><span className="big-quote">“</span><h2>Learning should make the next step easier to understand.</h2></div></div><div className="about-copy"><p className="eyebrow">A student-first information experience</p><p className="lead-copy">This site brings programme information, application details, and student services together so visitors can find the right next action.</p><p>Before making an admission decision, students should be able to see current course requirements, total fees, study mode, and the body that awards the qualification. EIPS can provide the latest approved details for each programme.</p><Link to="/courses" className="text-link">Explore the course catalogue <Arrow /></Link></div></div></section>
+      <section className="section about-section"><div className="shell about-grid"><div className="about-visual"><img src="/images/business.jpg" alt="Students learning together in a business programme" loading="lazy" /><div className="about-statement"><span className="big-quote">“</span><h2>Learning should make the next step easier to understand.</h2></div></div><div className="about-copy"><p className="eyebrow">A student-first information experience</p><p className="lead-copy">This site brings programme information, application details, and student services together so visitors can find the right next action.</p><p>Before making an admission decision, students should be able to see current course requirements, total fees, study mode, and the body that awards the qualification. EIPS can provide the latest approved details for each programme.</p><Link to="/courses" className="text-link">Explore the course catalogue <Arrow /></Link></div></div></section>
       <section className="section section-muted"><div className="shell"><div className="section-heading"><div><p className="eyebrow">What you can find here</p><h2>One site, three useful paths.</h2></div></div><div className="three-paths"><article><img src="/images/mechanical.jpg" alt="Students learning in an engineering workshop" loading="lazy" /><div><span>01</span><h3>Explore courses</h3><p>Review listed programme information and compare categories.</p></div></article><article><img src="/images/business.jpg" alt="Students reviewing a business course project" loading="lazy" /><div><span>02</span><h3>Apply with context</h3><p>Check requirements and contact the institute with questions.</p></div></article><article><img src="/images/computing.jpg" alt="Student using a computer for learning" loading="lazy" /><div><span>03</span><h3>Find student services</h3><p>Open results, verification, and examination resources.</p></div></article></div></div></section>
     </>
   );
@@ -263,29 +274,29 @@ function AboutPage() {
 function PartnersPage() {
   return (
     <>
-      <PageIntro eyebrow="Academic partners" title="Partnership information, made easier to verify." text="Review the partner information currently published by EIPS and contact the institute for the latest scope and programme details." />
+      <PageIntro eyebrow="Academic partners" title="Partnership information, made easier to verify." text="Review the partner information currently published by EIPS and contact the institute for the latest scope and programme details." image="/images/civil.jpg" imageAlt="Students learning about construction and engineering" />
       <section className="section"><div className="shell partner-grid">
-        <article className="partner-card"><div className="partner-monogram">CIDC</div><p className="eyebrow">Listed academic partner</p><h2>Civil Industry Development Council</h2><p>The current EIPS website describes CIDC as an organisation involved in construction-industry development and training. Confirm the current relationship and the programmes it applies to directly with EIPS.</p><Link to="/contact" className="text-link">Ask about this partnership <Arrow /></Link></article>
-        <article className="partner-card partner-card-soft"><div className="partner-monogram partner-monogram-orange">WA</div><p className="eyebrow">Listed academic partner</p><h2>World Wide Aviation</h2><p>Programme details and the current partnership scope should be confirmed with the institute before applying.</p><Link to="/contact" className="text-link">Request current details <Arrow /></Link></article>
+        <article className="partner-card"><img className="partner-image" src="/images/civil.jpg" alt="Students learning about construction and engineering" loading="lazy" /><div className="partner-monogram">CIDC</div><p className="eyebrow">Listed academic partner</p><h2>Civil Industry Development Council</h2><p>The current EIPS website describes CIDC as an organisation involved in construction-industry development and training. Confirm the current relationship and the programmes it applies to directly with EIPS.</p><Link to="/contact" className="text-link">Ask about this partnership <Arrow /></Link></article>
+        <article className="partner-card partner-card-soft"><img className="partner-image" src="/images/hospitality.jpg" alt="Students learning together in a vocational programme" loading="lazy" /><div className="partner-monogram partner-monogram-orange">WA</div><p className="eyebrow">Listed academic partner</p><h2>World Wide Aviation</h2><p>Programme details and the current partnership scope should be confirmed with the institute before applying.</p><Link to="/contact" className="text-link">Request current details <Arrow /></Link></article>
       </div></section>
     </>
   );
 }
 
 const serviceCards = [
-  { number: '01', title: 'Check results', text: 'Look up an examination result using your enrollment details.', to: '/student/results', icon: '↗' },
-  { number: '02', title: 'Student verification', text: 'Open the student verification lookup.', to: '/student/verification', icon: '✓' },
-  { number: '03', title: 'Examination information', text: 'Find exam forms and get help with examination questions.', to: '/student/exam-help', icon: '≡' },
-  { number: '04', title: 'Grading system', text: 'Review grading information published by the institute.', to: '/student/grading', icon: '◫' },
-  { number: '05', title: 'Application form', text: 'Start or download an application form.', to: '/apply', icon: '＋' }
+  { number: '01', title: 'Check results', text: 'Look up an examination result using your enrollment details.', to: '/student/results', icon: '↗', image: '/images/computing.jpg', alt: 'Student using a computer to review learning information' },
+  { number: '02', title: 'Student verification', text: 'Open the student verification lookup.', to: '/student/verification', icon: '✓', image: '/images/business.jpg', alt: 'Students reviewing course information together' },
+  { number: '03', title: 'Examination information', text: 'Find exam forms and get help with examination questions.', to: '/student/exam-help', icon: '≡', image: '/images/mechanical.jpg', alt: 'Students working through an engineering study task' },
+  { number: '04', title: 'Grading system', text: 'Review grading information published by the institute.', to: '/student/grading', icon: '◫', image: '/images/computing.jpg', alt: 'Student studying at a computer' },
+  { number: '05', title: 'Application form', text: 'Start or download an application form.', to: '/apply', icon: '＋', image: '/images/civil.jpg', alt: 'Students learning in a technical programme' }
 ];
 
 function StudentsPage() {
   return (
     <>
-      <PageIntro eyebrow="Student corner" title="Student services, all in one place." text="Choose the service you need. If you’re unsure about a form or result, contact EIPS for help." />
-      <section className="section"><div className="shell service-grid">{serviceCards.map((card) => <Link key={card.number} to={card.to} className="service-card"><span className="service-number">{card.number}</span><span className="service-icon">{card.icon}</span><h2>{card.title}</h2><p>{card.text}</p><span className="text-link">Open service <Arrow /></span></Link>)}</div></section>
-      <section className="section section-muted"><div className="shell resource-banner"><div><p className="eyebrow">Need a paper form?</p><h2>Exam and application downloads</h2><p>Download the current form from EIPS and check submission instructions before sending it.</p></div><div className="resource-actions"><a className="button button-outline" href="https://www.eips.in/examForm.pdf" target="_blank" rel="noreferrer">Exam form <Arrow diagonal /></a><a className="button button-primary" href="https://www.eips.in/applicationForm.pdf" target="_blank" rel="noreferrer">Application PDF <Arrow diagonal /></a></div></div></section>
+      <PageIntro eyebrow="Student corner" title="Student services, all in one place." text="Choose the service you need. If you’re unsure about a form or result, contact EIPS for help." image="/images/computing.jpg" imageAlt="Student using a computer for learning" />
+      <section className="section"><div className="shell service-grid">{serviceCards.map((card) => <Link key={card.number} to={card.to} className="service-card"><img className="service-card-image" src={card.image} alt={card.alt} loading="lazy" /><span className="service-number">{card.number}</span><span className="service-icon">{card.icon}</span><h2>{card.title}</h2><p>{card.text}</p><span className="text-link">Open service <Arrow /></span></Link>)}</div></section>
+      <section className="section section-muted"><div className="shell resource-banner"><div className="resource-banner-copy"><img src="/images/business.jpg" alt="Students discussing their study plans" loading="lazy" /><div><p className="eyebrow">Need a paper form?</p><h2>Exam and application downloads</h2><p>Download the current form from EIPS and check submission instructions before sending it.</p></div></div><div className="resource-actions"><a className="button button-outline" href="https://www.eips.in/examForm.pdf" target="_blank" rel="noreferrer">Exam form <Arrow diagonal /></a><a className="button button-primary" href="https://www.eips.in/applicationForm.pdf" target="_blank" rel="noreferrer">Application PDF <Arrow diagonal /></a></div></div></section>
     </>
   );
 }
@@ -296,7 +307,7 @@ function LookupPage({ kind }) {
   const isResults = kind === 'results';
   return (
     <>
-      <PageIntro eyebrow="Student services" title={isResults ? 'Search your result.' : 'Verify student details.'} text={isResults ? 'Enter your enrollment number to start a results lookup.' : 'Enter the enrollment number to start a student verification lookup.'} />
+      <PageIntro eyebrow="Student services" title={isResults ? 'Search your result.' : 'Verify student details.'} text={isResults ? 'Enter your enrollment number to start a results lookup.' : 'Enter the enrollment number to start a student verification lookup.'} image="/images/computing.jpg" imageAlt={isResults ? 'Student using a computer to check course information' : 'Student reviewing education records'} />
       <section className="section lookup-section"><div className="shell lookup-layout">
         <form className="lookup-card" onSubmit={(event) => { event.preventDefault(); setShowInfo(true); }}>
           <label className="field-label" htmlFor="enrollment">Enrollment number</label><input id="enrollment" className="form-control" value={number} onChange={(event) => setNumber(event.target.value)} placeholder="Enter enrollment number" required />
@@ -304,7 +315,7 @@ function LookupPage({ kind }) {
           <button className="button button-primary full-button" type="submit">Continue <Arrow /></button>
           {showInfo && <div className="inline-notice" role="status"><b>Student lookup is not connected yet.</b><span>This frontend demo does not access or display student records. Contact EIPS for an official lookup.</span></div>}
         </form>
-        <aside className="lookup-help"><span className="help-symbol">?</span><p className="eyebrow">Need help?</p><h2>Can’t find your enrollment number?</h2><p>Contact the institute and include your name and course when asking for help.</p><Link to="/contact" className="text-link">Contact EIPS <Arrow /></Link></aside>
+        <aside className="lookup-help"><img src="/images/business.jpg" alt="Students discussing a course question" loading="lazy" /><span className="help-symbol">?</span><p className="eyebrow">Need help?</p><h2>Can’t find your enrollment number?</h2><p>Contact the institute and include your name and course when asking for help.</p><Link to="/contact" className="text-link">Contact EIPS <Arrow /></Link></aside>
       </div></section>
     </>
   );
@@ -314,13 +325,13 @@ function ResourcePage({ type }) {
   const isExam = type === 'exam-help';
   return (
     <>
-      <PageIntro eyebrow="Student services" title={isExam ? 'Examination information.' : 'Grading system.'} text={isExam ? 'Find examination resources and contact EIPS for current dates, eligibility, and submission guidance.' : 'Review the grading criteria shared by EIPS. Contact the institute for the latest official rules.'} />
+      <PageIntro eyebrow="Student services" title={isExam ? 'Examination information.' : 'Grading system.'} text={isExam ? 'Find examination resources and contact EIPS for current dates, eligibility, and submission guidance.' : 'Review the grading criteria shared by EIPS. Contact the institute for the latest official rules.'} image={isExam ? '/images/mechanical.jpg' : '/images/computing.jpg'} imageAlt={isExam ? 'Students working through an engineering study task' : 'Student using a computer for learning'} />
       <section className="section"><div className="shell resource-page-grid">
         {isExam ? <>
-          <article className="resource-card"><span className="resource-icon">PDF</span><p className="eyebrow">Download</p><h2>Examination form</h2><p>Open the examination form published on the EIPS website.</p><a className="text-link" href="https://www.eips.in/examForm.pdf" target="_blank" rel="noreferrer">Open exam form <Arrow diagonal /></a></article>
-          <article className="resource-card"><span className="resource-icon">FAQ</span><p className="eyebrow">Get guidance</p><h2>Exam questions?</h2><p>Ask about exam sessions, required documents, and submission steps.</p><Link to="/contact" className="text-link">Contact EIPS <Arrow /></Link></article>
-          <article className="resource-card"><span className="resource-icon">01</span><p className="eyebrow">Before submitting</p><h2>Check the latest instructions</h2><p>Exam dates and eligibility can change. Confirm the current instructions before sending a form.</p><Link to="/student/results" className="text-link">Go to results <Arrow /></Link></article>
-        </> : <div className="empty-panel grading-panel"><span className="empty-icon">◫</span><div><p className="eyebrow">Grading details</p><h2>Official grading criteria belong here.</h2><p>The current criteria and scale need to be supplied by EIPS before this page can be completed.</p><Link to="/contact" className="text-link">Request the latest grading information <Arrow /></Link></div></div>}
+          <article className="resource-card"><img className="resource-card-image" src="/images/mechanical.jpg" alt="Students preparing for an examination" loading="lazy" /><span className="resource-icon">PDF</span><p className="eyebrow">Download</p><h2>Examination form</h2><p>Open the examination form published on the EIPS website.</p><a className="text-link" href="https://www.eips.in/examForm.pdf" target="_blank" rel="noreferrer">Open exam form <Arrow diagonal /></a></article>
+          <article className="resource-card"><img className="resource-card-image" src="/images/business.jpg" alt="Students asking a course question" loading="lazy" /><span className="resource-icon">FAQ</span><p className="eyebrow">Get guidance</p><h2>Exam questions?</h2><p>Ask about exam sessions, required documents, and submission steps.</p><Link to="/contact" className="text-link">Contact EIPS <Arrow /></Link></article>
+          <article className="resource-card"><img className="resource-card-image" src="/images/computing.jpg" alt="Student checking study information online" loading="lazy" /><span className="resource-icon">01</span><p className="eyebrow">Before submitting</p><h2>Check the latest instructions</h2><p>Exam dates and eligibility can change. Confirm the current instructions before sending a form.</p><Link to="/student/results" className="text-link">Go to results <Arrow /></Link></article>
+        </> : <div className="empty-panel grading-panel"><img src="/images/computing.jpg" alt="Student reviewing course information online" loading="lazy" /><span className="empty-icon">◫</span><div><p className="eyebrow">Grading details</p><h2>Official grading criteria belong here.</h2><p>The current criteria and scale need to be supplied by EIPS before this page can be completed.</p><Link to="/contact" className="text-link">Request the latest grading information <Arrow /></Link></div></div>}
       </div></section>
     </>
   );
@@ -356,14 +367,14 @@ function ApplicationPage({ initialCourse }) {
 
   if (sent) return (
     <>
-      <PageIntro eyebrow="Application" title="Application preview complete." text="This front end is not connected to the admissions system, so no information was sent or saved." />
+      <PageIntro eyebrow="Application" title="Application preview complete." text="This front end is not connected to the admissions system, so no information was sent or saved." image="/images/computing.jpg" imageAlt="Student reviewing application information on a computer" />
       <section className="section"><div className="shell success-card"><span className="success-check">✓</span><div><p className="eyebrow">Demo complete</p><h2>Nothing has been submitted.</h2><p>Your entries stayed in this browser session. Connect the approved admissions service before using this as a live application form.</p><Link to="/courses" className="button button-primary">Return to courses <Arrow /></Link></div></div></section>
     </>
   );
 
   return (
     <>
-      <PageIntro eyebrow="Admissions" title="Start an application." text="Complete the steps below. This is a front end preview and does not send information to EIPS." />
+      <PageIntro eyebrow="Admissions" title="Start an application." text="Complete the steps below. This is a front end preview and does not send information to EIPS." image="/images/business.jpg" imageAlt="Students reviewing a study plan together" />
       <section className="section application-section"><div className="shell application-layout">
         <div className="application-main">
           <div className="stepper" aria-label={'Step ' + (step + 1) + ' of 3'}>{['Course & contact', 'Your details', 'Documents'].map((title, index) => <div className={'stepper-item' + (index <= step ? ' current' : '')} key={title}><span>{index < step ? '✓' : '0' + (index + 1)}</span><b>{title}</b></div>)}</div>
@@ -390,7 +401,7 @@ function ApplicationPage({ initialCourse }) {
             <div className="form-actions">{step > 0 && <button className="button button-outline" type="button" onClick={back}>Back</button>}{step < 2 ? <button className="button button-primary" type="button" onClick={next}>Continue <Arrow /></button> : <button className="button button-primary" type="submit">Finish preview <Arrow /></button>}</div>
           </form>
         </div>
-        <aside className="application-aside"><p className="eyebrow">Application help</p><h2>Questions before you apply?</h2><p>Check the course details and ask EIPS to confirm current eligibility, documents, and fees.</p><Link to="/contact" className="text-link">Contact EIPS <Arrow /></Link><div className="privacy-note"><span>i</span><p>This demo does not upload, store, or transmit the form information.</p></div></aside>
+        <aside className="application-aside"><img src="/images/business.jpg" alt="Students discussing their study plans" loading="lazy" /><p className="eyebrow">Application help</p><h2>Questions before you apply?</h2><p>Check the course details and ask EIPS to confirm current eligibility, documents, and fees.</p><Link to="/contact" className="text-link">Contact EIPS <Arrow /></Link><div className="privacy-note"><span>i</span><p>This demo does not upload, store, or transmit the form information.</p></div></aside>
       </div></section>
     </>
   );
@@ -400,9 +411,10 @@ function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
   return (
     <>
-      <PageIntro eyebrow="Contact EIPS" title="Let’s answer your questions." text="For current course, admission, fee, or student-service information, contact the institute directly." />
+      <PageIntro eyebrow="Contact EIPS" title="Let’s answer your questions." text="For current course, admission, fee, or student-service information, contact the institute directly." image="/images/business.jpg" imageAlt="Students discussing a course question" />
       <section className="section contact-section"><div className="shell contact-grid">
         <div className="contact-details">
+          <img className="contact-image" src="/images/business.jpg" alt="Students learning together at a table" loading="lazy" />
           <div className="contact-detail"><span className="contact-detail-icon">01</span><div><small>Visit</small><b>Mairang, West Khasi Hills District,<br />Meghalaya · 793120</b></div></div>
           <div className="contact-detail"><span className="contact-detail-icon">02</span><div><small>Call</small><a href="tel:9899726347">98997 26347</a></div></div>
           <div className="contact-detail"><span className="contact-detail-icon">03</span><div><small>Email</small><a href="mailto:info@eips.in">info@eips.in</a></div></div>
