@@ -664,3 +664,31 @@ textarea.form-control { resize: vertical; }
   .home-benefits-section { padding: 40px 0 55px; }
   .home-benefit { min-height: 0; }
 }
+
+/* About page media: a lead photo plus a distinct image for each information path. */
+.about-grid { grid-template-columns: 1fr 1fr; gap: 52px; }
+.about-visual { position: relative; height: 410px; overflow: hidden; border-radius: 8px; background: var(--navy); }
+.about-visual > img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; }
+.about-visual .about-statement { position: absolute; right: 0; bottom: 0; left: 0; padding: 25px 29px 29px; border-radius: 0; background: linear-gradient(transparent,rgba(2,0,49,.93)); }
+.about-visual .big-quote { height: 39px; color: #ff9b71; font-size: 63px; }
+.about-visual .about-statement h2 { margin-top: 4px; color: #fff; font-size: 25px; line-height: 1.25; }
+.three-paths > article { overflow: hidden; padding: 0; border: 1px solid #eaecf0; border-radius: 7px; background: #fff; }
+.three-paths > article > img { width: 100%; height: 145px; display: block; object-fit: cover; }
+.three-paths > article > div { padding: 19px 21px 22px; }
+.three-paths > article h3 { margin-top: 12px; }
+@media (max-width:700px) {
+  .about-grid { grid-template-columns: 1fr; gap: 30px; }
+  .about-visual { height: 330px; }
+  .about-visual .about-statement { padding: 21px 23px 24px; }
+  .about-visual .about-statement h2 { font-size: 22px; }
+  .three-paths > article > img { height: 185px; }
+}
+.page-intro-has-image .page-intro-inner { display: grid; grid-template-columns: minmax(0,1fr) minmax(210px,280px); align-items: center; gap: 35px; }
+.page-intro-copy { min-width: 0; }
+.page-intro-action { margin-top: 20px; }
+.page-intro-image { width: 100%; height: 190px; display: block; border-radius: 8px; object-fit: cover; box-shadow: 0 14px 32px rgba(16,27,56,.12); }
+@media (max-width:700px) {
+  .page-intro-has-image .page-intro-inner { display: flex; align-items: stretch; flex-direction: column; gap: 22px; }
+  .page-intro-image { height: 190px; }
+  .page-intro-action { margin-top: 17px; }
+}
