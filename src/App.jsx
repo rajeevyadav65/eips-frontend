@@ -137,8 +137,22 @@ function Header({ onNavigate }) {
           <details className="eips-nav-dropdown"><summary>Courses</summary><div className="eips-dropdown-panel"><Link to="/courses" onClick={close}>All courses</Link><Link to="/courses/technical" onClick={close}>Technical courses</Link><Link to="/courses/management" onClick={close}>Management courses</Link><Link to="/courses/regular" onClick={close}>Regular courses</Link></div></details>
           <Link to="/partners" onClick={close}>Academics partners</Link>
           <details className="eips-nav-dropdown"><summary>Examination</summary><div className="eips-dropdown-panel"><Link to="/student/exam-help" onClick={close}>Exam information</Link><Link to="/student/grading" onClick={close}>Grading system</Link><Link to="/student/results" onClick={close}>Results</Link></div></details>
-          <details className="eips-nav-dropdown eips-students-dropdown">
-            <summary className={isStudents ? 'active' : ''}>Students corner</summary>
+          <details
+            className="eips-nav-dropdown eips-students-dropdown"
+            onMouseEnter={(event) => { if (window.matchMedia('(hover: hover)').matches) event.currentTarget.open = true; }}
+            onMouseLeave={(event) => { if (window.matchMedia('(hover: hover)').matches) event.currentTarget.open = false; }}
+            onFocus={(event) => { event.currentTarget.open = true; }}
+            onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false; }}
+          >
+            <summary
+              className={isStudents ? 'active' : ''}
+              onClick={(event) => {
+                if (window.matchMedia('(hover: hover)').matches) {
+                  event.preventDefault();
+                  event.currentTarget.parentElement.open = true;
+                }
+              }}
+            >Students corner</summary>
             <div className="eips-dropdown-panel">
               <Link to="/student/results" onClick={close}>Results</Link>
               <Link to="/apply" onClick={close}>Online application form</Link>

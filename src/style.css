@@ -483,13 +483,13 @@ textarea.form-control { resize: vertical; }
 .eips-students-dropdown .eips-dropdown-panel a { padding: 11px 24px; color: #fff; font-size: 13px; font-weight: 700; line-height: 1.45; text-transform: uppercase; }
 .eips-students-dropdown .eips-dropdown-panel a:hover { background: #b9b9b9; color: #fff; }
 .eips-menu-toggle { display: none; }
-@media (hover: hover) and (min-width: 951px) {
+@media (hover: hover) {
   .eips-students-dropdown:hover > .eips-dropdown-panel,
   .eips-students-dropdown:focus-within > .eips-dropdown-panel { display: grid; }
   .eips-students-dropdown:hover > summary,
   .eips-students-dropdown:focus-within > summary { background: var(--orange); color: #fff; }
 }
-@media (max-width: 950px) {
+@media (max-width: 767px) {
   .eips-students-dropdown .eips-dropdown-panel { width: 100%; min-width: 0; box-shadow: none; }
   .eips-students-dropdown .eips-dropdown-panel a { padding-right: 14px; padding-left: 14px; }
 }
@@ -763,13 +763,13 @@ textarea.form-control { resize: vertical; }
   .service-icon { top: 198px; }
   .service-card > .text-link { margin-bottom: 20px; }
 }
-@media (min-width: 768px) and (max-width: 950px) {
-  .eips-nav-inner { position: relative; min-height: 50px; }
-  .eips-menu-toggle { width: 54px; height: 50px; display: grid; align-content: center; gap: 5px; margin-left: auto; padding: 12px 16px; border: 0; background: transparent; }
-  .eips-menu-toggle span { height: 2px; display: block; background: #fff; }
-  .eips-primary-nav { position: absolute; z-index: 12; top: 50px; right: 0; left: 0; min-height: 0; display: none; padding: 8px 19px 16px; background: #020031; }
-  .eips-primary-nav.is-open { display: flex; flex-direction: column; align-items: stretch; }
-  .eips-primary-nav > a, .eips-nav-dropdown > summary { min-height: 42px; padding: 0 10px; border-bottom: 1px solid rgba(255,255,255,.13); font-size: 11px; }
-  .eips-dropdown-panel { position: static; min-width: 0; }
-  .eips-nav-dropdown[open] { display: contents; }
+@media (hover: hover) and (max-width: 767px) {
+  .eips-nav-wrap, .eips-nav-inner { min-height: 0; }
+  .eips-nav-inner { width: 100%; position: relative; }
+  .eips-menu-toggle { display: none; }
+  .eips-primary-nav { position: relative; min-height: 0; display: flex; flex-wrap: wrap; align-content: flex-start; align-items: flex-start; padding: 0; background: #020031; }
+  .eips-primary-nav > a, .eips-nav-dropdown > summary { min-height: 49px; padding: 0 12px; border-bottom: 0; font-size: 11px; }
+  .eips-dropdown-panel { position: absolute; top: 49px; min-width: 205px; }
+  .eips-students-dropdown .eips-dropdown-panel { width: 265px; min-width: 265px; box-shadow: 0 9px 22px rgba(0,0,0,.16); }
+  .eips-nav-dropdown[open] { display: block; }
 }
